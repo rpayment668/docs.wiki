@@ -1,5 +1,5 @@
 # API 文档
-![image](https://github.com/rpayment668/docs/blob/main/1.png)
+![image](https://raw.githubusercontent.com/rpayment668/docs/main/1.png)
 
 **Telegram** : RPay_xge
 
