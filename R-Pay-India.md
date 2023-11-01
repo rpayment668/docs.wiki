@@ -1,7 +1,7 @@
 # API 文档
 ![image](https://raw.githubusercontent.com/rpayment668/docs/main/1.png)
 
-**Telegram** : RPay_xge
+**Telegram** : RPay_xgg
 
 **需要加白名单** : 请前往商户后台自主添加白名单及获取对接信息
 
