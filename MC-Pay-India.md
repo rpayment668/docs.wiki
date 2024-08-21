@@ -1,0 +1,529 @@
+# API 文档
+
+**需要加白名单** : 请前往商户后台自主添加白名单及获取对接信息
+
+**重要！！代收回调请处理amount实收金额！！orderAmount订单金额仅供对单使用！！**
+
+**重要！！代收回调请处理amount实收金额！！orderAmount订单金额仅供对单使用！！** 
+
+## 验签说明
+
+1.您需要按升序对所有参数进行排序，并添加“&”符号作为分隔符( **去除值为空字段，为空字段不参与签名** )
+
+输出如下：
+
+```
+key1=1&key2=usuua&key3=https://www.fasfrt.com/&key4=test123460111&key5=https://pay.asqwwqqwas.com/pay/index.html&key6=12122112
+```
+
+2.将 secret 拼接在字符串最后
+
+输出如下：
+
+```
+key1=1&key2=usuua&key3=https://www.fasfrt.com/&key4=test123460111&key5=https://pay.asqwwqqwas.com/pay/index.html&key6=12122112&secret=123123
+```
+
+3.用 md5 方式加密
+
+输出如下：
+
+```
+ggsdf1d8gdesdfssdqw5e7sdwr1c8ad423
+```
+
+4.将 MD5 后得值转大写
+
+```
+GGSDF1678DWERRERESS3B5E70B1C8AD423
+```
+
+## 余额查询
+
+**接口地址**:`/inr/balance/query`
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求示例**:
+
+```javascript
+{
+  "userId": "",
+  "sign": ""
+}
+```
+
+| 参数名称 | 参数说明 | 请求类型 | 是否必须 | 数据类型 | schema |
+| -------- | -------- | -------- | -------- | -------- | ------ |
+| userId   | userId   | query    | true     | long     |        |
+| sign     | sign     | query    | true     | string   |        |
+
+**响应参数**:
+
+| 参数名称             | 参数说明     | 类型           | schema         |
+| -------------------- | ------------ | -------------- | -------------- |
+| code                 | 响应状态码 1 | integer(int32) | 成功 1，失败 0 |
+| data                 | 响应对象     | JSONObject     | JSONObject     |
+| &emsp;&emsp;balance  | 商户余额     | string         |                |
+| &emsp;&emsp;userId   | 商户 ID      | long           |                |
+| &emsp;&emsp;platDate | 平台时间     | string         |                |
+| msg                  | 响应信息     | string         |                |
+
+**响应示例**:
+
+```javascript
+{
+	"code": 1,
+	"data": {
+		"balance": "100",
+                "userId": "10001",
+		"platDate": ""
+	},
+	"msg": ""
+}
+```
+
+## 代付下单
+
+**接口地址**:`/inr/payment`
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求示例**:
+
+```javascript
+{
+  "amount": "",
+  "userId": "",
+  "callbackUrl": "",
+  "account": "",
+  "ifsc": "",
+  "orderId": "",
+  "param": "",
+  "personName": "",
+  "sign": ""
+}
+```
+
+**请求参数**:
+
+| 参数名称    | 参数说明   | 请求类型 | 是否必须 | 数据类型 | schema |
+| ----------- | ---------- | -------- | -------- | -------- | ------ |
+| amount      | 代付金额   |          | true     | string   |        |
+| userId      | userId     |          | true     | long     |        |
+| callbackUrl | 回调地址   |          | true     | string   |        |
+| account     | 账户       |          | true     | string   |        |
+| ifsc        | ifsc       |          | true     | string   |        |
+| orderId     | 商户订单号 |          | true     | string   |        |
+| param       | 额外参数   |          | false    | string   |        |
+| personName  | 收款人姓名 |          | true     | string   |        |
+| sign        | sign       |          | true     | string   |        |
+
+**响应参数**:
+
+| 参数名称               | 参数说明                         | 类型           | schema         |
+| ---------------------- | -------------------------------- | -------------- | -------------- |
+| code                   | 代付请求状态                     | integer(int32) | 成功 1，失败 0 |
+| data                   | 响应对象                         | JSONObject     | JSONObject     |
+| &emsp;&emsp;amount     | 代付金额-字符串传递,避免损失精度 | string         |                |
+| &emsp;&emsp;commission | 手续费                           | string         |                |
+| &emsp;&emsp;orderId    | 商户订单号                       | string         |                |
+| &emsp;&emsp;id         | 平台订单号                       | string         |                |
+| msg                    | 响应信息                         | string         |                |
+
+**响应示例**:
+
+```javascript
+{
+	"code": 1,
+	"data": {
+		"amount": "",
+		"commission": "",
+                "id":"",
+		"orderId": ""
+	},
+	"msg": ""
+}
+```
+
+## 代付订单查询
+
+**接口地址**:`/inr/payment/query`
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求示例**:
+
+```javascript
+{
+  "userId": "",
+  "orderId": "",
+  "sign": ""
+}
+```
+
+**请求参数**:
+
+| 参数名称 | 参数说明   | 请求类型 | 是否必须 | 数据类型 | schema |
+| -------- | ---------- | -------- | -------- | -------- | ------ |
+| userId   | userId     | query    | true     | long     |        |
+| sign     | sign       | query    | true     | string   |        |
+| orderId  | 商户订单号 | query    | true     | string   |        |
+
+**响应参数**:
+
+| 参数名称               | 参数说明                                        | 类型           | schema         |
+| ---------------------- | ----------------------------------------------- | -------------- | -------------- |
+| code                   | 响应状态码                                      | integer(int32) | 成功 1，失败 0 |
+| data                   | 响应对象                                        | JSONObject     | JSONObject     |
+| &emsp;&emsp;amount     | 代付金额                                        | string         |                |
+| &emsp;&emsp;commission | 手续费                                          | string         |                |
+| &emsp;&emsp;message    | 失败信息，成功返回 success,失败返回失败原因     | string         |                |
+| &emsp;&emsp;orderId    | 商户订单号                                      | string         |                |
+| &emsp;&emsp;param      | 额外参数                                        | string         |                |
+| &emsp;&emsp;sign       | sign                                            | string         |                |
+| &emsp;&emsp;utr        | utr                                             | string         |                |
+| &emsp;&emsp;id         | 平台订单号                                      | string         |                |
+| &emsp;&emsp;status     | 代付状态（0:代付中,1:成功,2:失败,3:银行打款中） | string         |                |
+| msg                    | 响应信息                                        | string         |                |
+
+**响应示例**:
+
+```javascript
+{
+	"code": 0,
+	"data": {
+		"amount": "",
+		"commission": "",
+		"message": "",
+		"orderId": "",
+                "id":"",
+		"param": "",
+		"status": "",
+	        "utr": ""
+	},
+	"msg": ""
+}
+```
+
+## 代收下单
+
+**接口地址**:`/inr/recharge`
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求示例**:
+
+```javascript
+{
+  "userId": "",
+  "callbackUrl": "",
+  "orderAmount": "",
+  "orderId": "",
+  "param": "",
+  "sign": "",
+  "skipUrl": ""
+}
+```
+
+**请求参数**:
+
+| 参数名称    | 参数说明                                            | 请求类型 | 是否必须 | 数据类型 | schema |
+| ----------- | --------------------------------------------------- | -------- | -------- | -------- | ------ |
+| userId      | userId                                              |          | true     | long     |        |
+| callbackUrl | 回调地址                                            |          | true     | string   |        |
+| orderAmount | 订单金额-字符串传递,避免损失精度                    |          | true     | string   |        |
+| orderId     | 商户订单号                                          |          | true     | string   |        |
+| param       | 额外参数                                            |          | false    | string   |        |
+| sign        | sign                                                |          | true     | string   |        |
+| skipUrl     | 跳转地址                                            |          | true     | string   |        |
+
+
+**响应参数**:
+
+| 参数名称                | 参数说明   | 类型           | schema         |
+| ----------------------- | ---------- | -------------- | -------------- |
+| code                    | 响应状态码 | integer(int32) | 成功 1，失败 0 |
+| data                    | 响应对象   | JSONObject     | JSONObject     |
+| &emsp;&emsp;orderAmount | 订单金额   | string         |                |
+| &emsp;&emsp;orderId     | 商户订单号 | string         |                |
+| &emsp;&emsp;id          | 平台订单号 | string         |                |
+| &emsp;&emsp;rechargeUrl | 付款地址   | string         |                |
+| msg                     | 响应信息   | string         |                |
+
+**响应示例**:
+
+```javascript
+{
+	"code": 0,
+	"data": {
+		"orderAmount": "",
+		"orderId": "",
+                "id":"",
+		"rechargeUrl": ""
+	},
+	"msg": ""
+}
+```
+
+## 代收订单查询
+
+**接口地址**:`/inr/recharge/query`
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求示例**:
+
+```javascript
+{
+  "userId": "",
+  "orderId": "",
+  "sign": ""
+}
+```
+
+**请求参数**:
+
+| 参数名称 | 参数说明   | 请求类型 | 是否必须 | 数据类型 | schema |
+| -------- | ---------- | -------- | -------- | -------- | ------ |
+| userId   | userId     | query    | true     | long     |        |
+| sign     | sign       | query    | true     | string   |        |
+| orderId  | 商户订单号 | query    | true     | string   |        |
+
+**响应参数**:
+
+| 参数名称                | 参数说明                                              | 类型           | schema         |
+| ----------------------- | ----------------------------------------------------- | -------------- | -------------- |
+| code                    | 响应状态码                                            | integer(int32) | 成功 1，失败 0 |
+| data                    | 响应对象                                              | JSONObject     | JSONObject     |
+| &emsp;&emsp;amount      | 实收金额-处理订单请使用实收金额，订单金额仅供对单使用 | string         |                |
+| &emsp;&emsp;commission  | 手续费                                                | string         |                |
+| &emsp;&emsp;orderAmount | 订单金额-仅供对单使用                                 | string         |                |
+| &emsp;&emsp;orderId     | 商户订单号                                            | string         |                |
+| &emsp;&emsp;id          | 平台订单号                                            | string         |                |
+| &emsp;&emsp;param       | 额外参数                                              | string         |                |
+| &emsp;&emsp;sign        | sign                                                  | string         |                |
+| &emsp;&emsp;status      | 代收状态（0:失败,1:成功）                             | string         |                |
+| msg                     | 响应信息                                              | string         |                |
+
+**响应示例**:
+
+```javascript
+{
+	"code": 0,
+	"data": {
+		"amount": "",
+		"commission": "",
+		"orderAmount": "",
+		"orderId": "",
+                "id":"",
+		"param": "",
+		"status": ""
+	},
+	"msg": ""
+}
+```
+
+## utr 补单
+
+**接口地址**:`/inr/utr/order`
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求示例**:
+
+```javascript
+{
+  "userId": "",
+  "orderId": "",
+  "sign": ""
+  "utr": ""
+}
+```
+
+**请求参数**:
+
+| 参数名称 | 参数说明   | 请求类型 | 是否必须 | 数据类型 | schema |
+| -------- | ---------- | -------- | -------- | -------- | ------ |
+| userId   | userId     |          | true     | long     |        |
+| orderId  | 商户订单号 |          | true     | string   |        |
+| sign     | sign       |          | true     | string   |        |
+| utr      | utr        |          | true     | string   |        |
+
+**响应参数**:
+
+| 参数名称            | 参数说明                                                                  | 类型           | schema         |
+| ------------------- | ------------------------------------------------------------------------- | -------------- | -------------- |
+| code                | 响应状态码                                                                | integer(int32) | 成功 1，失败 0 |
+| data                | 响应对象                                                                  | JSONObject     | JSONObject     |
+| &emsp;&emsp;remark  | 补单描述                                                                  | string         |                |
+| &emsp;&emsp;orderId | 商户订单号                                                                | string         |                |
+| &emsp;&emsp;amount  | utr 金额                                                                  | string         |                |
+| &emsp;&emsp;status  | nrcy:未收到 used:已被上分 rcy:补单成功 stp:账户已停止收款 aumt:金额不匹配 | string         |                |
+| msg                 | 响应信息                                                                  | string         |                |
+
+**响应示例**:
+
+```javascript
+{
+	"code": 0,
+	"data": {
+		"remark": "",
+		"orderId": "",
+		"amount": "",
+		"status": ""
+	},
+	"msg": ""
+}
+```
+
+## utr 查询
+
+**接口地址**:`/inr/utr/query`
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求示例**:
+
+```javascript
+{
+  "userId": "",
+  "sign": "",
+  "utr": ""
+}
+```
+
+**请求参数**:
+
+| 参数名称 | 参数说明 | 请求类型 | 是否必须 | 数据类型 | schema |
+| -------- | -------- | -------- | -------- | -------- | ------ |
+| userId   | userId   | query    | true     | long     |        |
+| sign     | sign     | query    | true     | string   |        |
+| utr      | utr      | query    | true     | string   |        |
+
+**响应参数**:
+
+| 参数名称            | 参数说明                                                | 类型           | schema         |
+| ------------------- | ------------------------------------------------------- | -------------- | -------------- |
+| code                | 响应状态码                                              | integer(int32) | 成功 1，失败 0 |
+| data                | 响应对象                                                | JSONObject     | JSONObject     |
+| &emsp;&emsp;remark  | 补单描述                                                | string         |                |
+| &emsp;&emsp;orderId | 商户订单号                                              | string         |                |
+| &emsp;&emsp;amount  | utr 金额                                                | string         |                |
+| &emsp;&emsp;status  | nrcy:未收到 used:已被上分 rcy:可补单 stp:账户已停止收款 | string         |                |
+| msg                 | 响应信息                                                | string         |                |
+
+**响应示例**:
+
+```javascript
+{
+	"code": 1,
+	"data": {
+		"remark": "",
+		"orderId": "",
+		"amount": "",
+		"status": ""
+	},
+	"msg": ""
+}
+```
+
+## 代付订单回调
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求参数**:
+
+| 参数名称               | 参数说明                                    | 类型   | schema |
+| ---------------------- | ------------------------------------------- | ------ | ------ |
+| &emsp;&emsp;amount     | 代付金额                                    | string |        |
+| &emsp;&emsp;commission | 手续费                                      | string |        |
+| &emsp;&emsp;message    | 失败信息，成功返回 success,失败返回失败原因 | string |        |
+| &emsp;&emsp;orderId    | 商户订单号                                  | string |        |
+| &emsp;&emsp;id         | 平台订单号                                  | string |        |
+| &emsp;&emsp;param      | 额外参数                                    | string |        |
+| &emsp;&emsp;sign       | sign                                        | string |        |
+| &emsp;&emsp;utr        | 代付 utr                                    | string |        |
+| &emsp;&emsp;status     | 代付状态-仅回调成功或失败（1:成功,2:失败）  | string |        |
+
+**请求示例**:
+
+```javascript
+{
+        "amount": "",
+	"commission": "",
+	"message": "",
+	"orderId": "",
+        "id":"",
+	"param": "",
+	"sign": "",
+	"utr": "",
+	"status": ""
+}
+```
+
+**响应示例**:
+
+收到回调，无论订单成功或失败，请立即返回字符串 success ,否则会认为请求失败，将会每间隔 3s 连续请求 3 次
+
+```javascript
+success
+```
+
+## 代收订单回调
+
+**请求方式**:`POST`
+
+**请求数据类型**:`application/json`
+
+**请求参数**:
+
+| 参数名称                | 参数说明                                            | 类型   | schema |
+| ----------------------- | --------------------------------------------------- | ------ | ------ |
+| &emsp;&emsp;amount      | 实收金额-处理订单请使用该字段，订单金额仅供对单使用 | string |        |
+| &emsp;&emsp;commission  | 手续费                                              | string |        |
+| &emsp;&emsp;orderAmount | 订单金额-仅供对单使用                               | string |        |
+| &emsp;&emsp;orderId     | 商户订单号                                          | string |        |
+| &emsp;&emsp;id          | 平台订单号                                          | string |        |
+| &emsp;&emsp;param       | 额外参数                                            | string |        |
+| &emsp;&emsp;sign        | sign                                                | string |        |
+| &emsp;&emsp;status      | 代收状态（0:失败,1:成功）                           | string |        |
+
+**请求示例**:
+
+```javascript
+{
+                "amount": "",
+		"commission": "",
+		"orderAmount": "",
+		"orderId": "",
+                "id":"",
+		"param": "",
+		"sign": "",
+		"status": ""
+}
+```
+
+**响应示例**:
+
+收到回调，无论订单成功或失败，请立即返回字符串 success ,否则会认为请求失败，将会每间隔 3s 连续请求 3 次
+
+```javascript
+success
+```
